@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منتقي ومحوّل الألوان | أدوات أونلاين</title>
+    <meta name="description"
+        content="اختر أي لون وحوّله بين صيغ HEX و RGB و HSL مع معاينة فورية ونسخ سريع. أداة مجانية أونلاين.">
+    <link rel="stylesheet" href="../css/style.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="../index.html" class="navbar-logo">
+                <span class="logo-icon">⚡</span>
+                أدوات أونلاين
+            </a>
+            <ul class="navbar-links" id="navLinks">
+                <li><a href="../index.html">الرئيسية</a></li>
+                <li><a href="password-generator.html">كلمات المرور</a></li>
+                <li><a href="word-counter.html">عدّاد الكلمات</a></li>
+                <li><a href="color-converter.html">الألوان</a></li>
+                <li><a href="text-converter.html">النصوص</a></li>
+                <li><a href="percentage-calculator.html">الحاسبة</a></li>
+                <li><a href="qr-generator.html">رمز QR</a></li>
+            </ul>
+            <button class="mobile-toggle"
+                onclick="document.getElementById('navLinks').classList.toggle('active')">☰</button>
+        </div>
+    </nav>
+
+    <div class="ad-zone ad-zone-header">
+        <ins class="adsbygoogle" style="display:inline-block;width:728px;height:90px"
+            data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1111111111"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="tool-page tool-page-with-sidebar" style="padding: 2rem;">
+        <main>
+            <div class="tool-header animate-in">
+                <div class="breadcrumb">
+                    <a href="../index.html">الرئيسية</a>
+                    <span class="separator">/</span>
+                    <span class="current">محوّل الألوان</span>
+                </div>
+                <h1>🎨 منتقي ومحوّل الألوان</h1>
+                <p>اختر لوناً وشاهد قيمه في جميع الصيغ فوراً</p>
+            </div>
+
+            <div class="tool-container animate-in animate-delay-1">
+                <div class="color-preview-box" id="colorPreview" style="background: #8b5cf6;"></div>
+
+                <div class="form-group">
+                    <label>اختر لوناً</label>
+                    <div class="color-input-wrapper">
+                        <input type="color" class="color-picker-native" id="colorPicker" value="#8b5cf6"
+                            oninput="updateFromPicker()">
+                        <input type="text" class="form-input" id="hexInput" value="#8b5cf6" placeholder="#RRGGBB"
+                            oninput="updateFromHex()"
+                            style="direction: ltr; text-align: left; font-family: 'Courier New', monospace;">
+                    </div>
+                </div>
+
+                <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="stat-card" style="cursor: pointer;" onclick="copyValue('hexValue')">
+                        <div class="stat-value" id="hexValue" style="font-size: 1.2rem;">#8B5CF6</div>
+                        <div class="stat-name">HEX (انقر للنسخ)</div>
+                    </div>
+                    <div class="stat-card" style="cursor: pointer;" onclick="copyValue('rgbValue')">
+                        <div class="stat-value" id="rgbValue" style="font-size: 1.2rem;">rgb(139, 92, 246)</div>
+                        <div class="stat-name">RGB (انقر للنسخ)</div>
+                    </div>
+                    <div class="stat-card" style="cursor: pointer;" onclick="copyValue('hslValue')">
+                        <div class="stat-value" id="hslValue" style="font-size: 1.2rem;">hsl(258, 90%, 66%)</div>
+                        <div class="stat-name">HSL (انقر للنسخ)</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <label style="font-weight: 600; margin-bottom: 0.8rem; display: block;">إدخال يدوي - RGB</label>
+                    <div style="display: flex; gap: 0.8rem; align-items: center;">
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.8rem; color: var(--text-muted);">R</label>
+                            <input type="number" class="form-input" id="rInput" value="139" min="0" max="255"
+                                oninput="updateFromRGB()" style="direction: ltr; text-align: center;">
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.8rem; color: var(--text-muted);">G</label>
+                            <input type="number" class="form-input" id="gInput" value="92" min="0" max="255"
+                                oninput="updateFromRGB()" style="direction: ltr; text-align: center;">
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="font-size: 0.8rem; color: var(--text-muted);">B</label>
+                            <input type="number" class="form-input" id="bInput" value="246" min="0" max="255"
+                                oninput="updateFromRGB()" style="direction: ltr; text-align: center;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-container animate-in animate-delay-2">
+                <h3 style="margin-bottom: 1rem;">🎯 ألوان شائعة</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                    <button onclick="setColor('#ef4444')"
+                        style="width:40px;height:40px;background:#ef4444;border:2px solid var(--border-color);border-radius:8px;cursor:pointer;"
+                        title="أحمر"></button>
+                    <button onclick="setColor('#f97316')"
+                        style="width:40px;height:40px;background:#f97316;border:2px solid var(--border-color);border-radius:8px;cursor:pointer;"
+                        title="برتقالي"></button>
+                    <button onclick="setColor('#eab308')"
+                        style="width:40px;height:40px;background:#eab308;border:2px solid var(--border-color);border-radius:8px;cursor:pointer;"
+                        title="أصفر"></button>
+                    <button onclick="setColor('#22c55e')"
+                        style="width:40px;height:40px;background:#22c55e;border:2px solid var(--border-color);border-radius:8px;cursor:pointer;"
+                        title="أخضر"></button>
+                    <button onclick="setColor('#3b82f6')"
+                        style="width:40px;height:40px;background:#3b82f6;border:2px solid var(--border-color);border-radius:8px;cursor:pointer;"
+                        title="أزرق"></button>
+                    <button onclick="setColor('#8b5cf6')"
+                        style="width:40px;height:40px;background:#8b5cf6;border:2px solid var(--border-color);border-radius:8px;cursor:pointer;"
+                        title="بنفسجي"></button>
+                    <button onclick="setColor('#ec4899')"
+                        style="width:40px;height:40px;background:#ec4899;border:2px solid var(--border-color);border-radius:8px;cursor:pointer;"
+                        title="وردي"></button>
+                    <button onclick="setColor('#14b8a6')"
+                        style="width:40px;height:40px;background:#14b8a6;border:2px solid var(--border-color);border-radius:8px;cursor:pointer;"
+                        title="فيروزي"></button>
+                    <button onclick="setColor('#000000')"
+                        style="width:40px;height:40px;background:#000000;border:2px solid var(--border-color);border-radius:8px;cursor:pointer;"
+                        title="أسود"></button>
+                    <button onclick="setColor('#ffffff')"
+                        style="width:40px;height:40px;background:#ffffff;border:2px solid var(--border-color);border-radius:8px;cursor:pointer;"
+                        title="أبيض"></button>
+                </div>
+            </div>
+        </main>
+
+        <aside class="sidebar animate-in animate-delay-3">
+            <div class="ad-zone ad-zone-sidebar">
+                <ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px"
+                    data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="3333333333"></ins>
+                <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+            </div>
+            <div class="sidebar-card">
+                <h3>🛠️ أدوات أخرى</h3>
+                <a href="password-generator.html" class="sidebar-tool-link">🔐 مولّد كلمات المرور</a>
+                <a href="word-counter.html" class="sidebar-tool-link">🔢 عدّاد الكلمات</a>
+                <a href="text-converter.html" class="sidebar-tool-link">📝 محوّل النصوص</a>
+                <a href="percentage-calculator.html" class="sidebar-tool-link">📊 حاسبة النسبة المئوية</a>
+                <a href="qr-generator.html" class="sidebar-tool-link">🔗 مولّد رموز QR</a>
+            </div>
+        </aside>
+    </div>
+
+    <div class="ad-zone ad-zone-header">
+        <ins class="adsbygoogle" style="display:inline-block;width:728px;height:90px"
+            data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="2222222222"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 أدوات أونلاين — جميع الحقوق محفوظة</p>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <script src="../js/color-converter.js"></script>
+</body>
+
+</html>

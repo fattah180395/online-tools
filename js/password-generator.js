@@ -1,42 +1,41 @@
-// Password Generator Tool
-function generatePassword() {
-  const length = parseInt(document.getElementById('passwordLength').value);
-  const useUpper = document.getElementById('uppercase').checked;
-  const useLower = document.getElementById('lowercase').checked;
-  const useNumbers = document.getElementById('numbers').checked;
-  const useSymbols = document.getElementById('symbols').checked;
+// Return an unbiased random index using the browser's cryptographic RNG.
+function randomIndex(limit) {
+  const range = 0x100000000;
+  const ceiling = range - (range % limit);
+  const value = new Uint32Array(1);
+  do {
+    crypto.getRandomValues(value);
+  } while (value[0] >= ceiling);
+  return value[0] % limit;
+}
 
-  if (!useUpper && !useLower && !useNumbers && !useSymbols) {
+function generatePassword() {
+  const length = parseInt(document.getElementById('passwordLength').value, 10);
+  const groups = [
+    ['uppercase', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],
+    ['lowercase', 'abcdefghijklmnopqrstuvwxyz'],
+    ['numbers', '0123456789'],
+    ['symbols', '!@#$%^&*()_+-=[]{}|;:,.<>?']
+  ].filter(([id]) => document.getElementById(id).checked)
+    .map(([, characters]) => characters);
+
+  if (!groups.length) {
     showToast('⚠️ اختر نوعاً واحداً على الأقل من الحروف');
     return;
   }
 
-  const upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  const lower = 'abcdefghijklmnopqrstuvwxyz';
-  const numbers = '0123456789';
-  const symbols = '!@#$%^&*()_+-=[]{}|;:,.<>?';
-
-  let chars = '';
-  let password = '';
-
-  if (useUpper) chars += upper;
-  if (useLower) chars += lower;
-  if (useNumbers) chars += numbers;
-  if (useSymbols) chars += symbols;
-
-  // Ensure at least one character from each selected type
-  if (useUpper) password += upper[Math.floor(Math.random() * upper.length)];
-  if (useLower) password += lower[Math.floor(Math.random() * lower.length)];
-  if (useNumbers) password += numbers[Math.floor(Math.random() * numbers.length)];
-  if (useSymbols) password += symbols[Math.floor(Math.random() * symbols.length)];
-
-  // Fill the rest
-  for (let i = password.length; i < length; i++) {
-    password += chars[Math.floor(Math.random() * chars.length)];
+  const chars = groups.join('');
+  const passwordChars = groups.map(group => group[randomIndex(group.length)]);
+  while (passwordChars.length < length) {
+    passwordChars.push(chars[randomIndex(chars.length)]);
   }
 
-  // Shuffle password
-  password = password.split('').sort(() => Math.random() - 0.5).join('');
+  // Shuffle with Fisher-Yates so required characters have random positions.
+  for (let i = passwordChars.length - 1; i > 0; i--) {
+    const j = randomIndex(i + 1);
+    [passwordChars[i], passwordChars[j]] = [passwordChars[j], passwordChars[i]];
+  }
+  const password = passwordChars.join('');
 
   document.getElementById('passwordOutput').textContent = password;
   document.getElementById('passwordResult').style.display = 'block';
